@@ -1,0 +1,11 @@
+extends RigidBody2D
+class_name Mob
+
+func _ready() -> void:
+	# Randomly select one of the three animations to play
+	var mob_types: PackedStringArray = $AnimatedSprite2D.sprite_frames.get_animation_names()
+	$AnimatedSprite2D.animation = mob_types[randi() % mob_types.size()]
+	$AnimatedSprite2D.play()
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	queue_free()
